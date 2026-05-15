@@ -1,0 +1,20 @@
+name = "learning-sync"
+main = "src/worker.ts"
+compatibility_date = "2025-10-01"
+
+# TODO: replace REPLACE_ME below with your Cloudflare account ID.
+# Find it on any dashboard page URL: dash.cloudflare.com/<ACCOUNT_ID>/...
+account_id = "REPLACE_ME"
+
+# The KV namespace `learning_sync` you created in the dashboard.
+[[kv_namespaces]]
+binding = "KV"
+id = "59b3983df459434c0371c0899ea3417d"
+
+# Custom-domain route for the worker. Once DNS resolves to the worker,
+# requests to https://sync.nucleogenesis.org/* will hit this script.
+# Configured via the Cloudflare dashboard rather than here so it can be
+# adjusted without a code deploy; commented as a reference.
+# routes = [
+#   { pattern = "sync.nucleogenesis.org/*", custom_domain = true }
+# ]
